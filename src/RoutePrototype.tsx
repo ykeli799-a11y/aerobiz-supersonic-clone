@@ -26,9 +26,9 @@ export function RoutePrototype() {
   const [routes, setRoutes] = useState<Route[]>([]);
   const [confirming, setConfirming] = useState(false);
   const [year, setYear] = useState(1955);
-  const [quarter, setQuarter] = useState(1);
+  const [month, setMonth] = useState(4);
   const [flightProgress, setFlightProgress] = useState(0);
-  const [notice, setNotice] = useState('請先選擇航線的目的地。');
+  const [notice, setNotice] = useState('請選擇出發城市，再選擇目的地。');
   const [runningTurn, setRunningTurn] = useState(false);
 
   const selectedRoute = useMemo(() => {
@@ -64,7 +64,7 @@ export function RoutePrototype() {
   const nextTurn = () => {
     if (runningTurn) return;
     setRunningTurn(true);
-    setNotice('本季航班運行中……');
+    setNotice('航班執行中……');
     window.setTimeout(() => {
       setFlightProgress((value) => value + 1);
       setQuarter((value) => {
@@ -74,7 +74,7 @@ export function RoutePrototype() {
         }
         return value + 1;
       });
-      setNotice('本季結束。可以繼續規劃航線或進入下一回。');
+      setNotice('本回合結束。可以繼續規劃航線或進入下一回。');
       setRunningTurn(false);
     }, 850);
   };
@@ -194,7 +194,7 @@ export function RoutePrototype() {
 
       <section className="command-panel">
         <div className="left-panel">
-          <div className="date">{quarter}季　{year}</div>
+          <div className="date">{month}月　{year}</div>
           <div className="mini-map">
             <svg viewBox="0 0 100 70" aria-hidden="true">
               <path d="M4 14L20 5 34 10 40 21 32 29 25 41 15 45 7 34Z M48 10L65 7 78 15 88 22 82 33 71 35 65 48 55 39 50 25Z M36 48L47 46 54 54 46 63 35 59Z" fill="#2fc36d" />
