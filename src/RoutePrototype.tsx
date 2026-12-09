@@ -21,7 +21,7 @@ const CITIES: City[] = [
 const CITY_BY_ID = Object.fromEntries(CITIES.map((city) => [city.id, city])) as Record<string, City>;
 
 export function RoutePrototype() {
-  const [origin, setOrigin] = useState<string | null>('TPE');
+  const [origin, setOrigin] = useState<string | null>(null);
   const [destination, setDestination] = useState<string | null>(null);
   const [routes, setRoutes] = useState<Route[]>([]);
   const [confirming, setConfirming] = useState(false);
@@ -57,7 +57,7 @@ export function RoutePrototype() {
     setRoutes((previous) => [...previous, { id: Date.now(), from: origin, to: destination }]);
     setConfirming(false);
     setNotice(`新航線開通：${CITY_BY_ID[origin].name}－${CITY_BY_ID[destination].name}`);
-    setFlightProgress(0);
+    setFlightProgress((value) => value + 1);
     setDestination(null);
   };
 
@@ -66,7 +66,7 @@ export function RoutePrototype() {
     setRunningTurn(true);
     setNotice('本季航班運行中……');
     window.setTimeout(() => {
-      setFlightProgress((value) => Math.min(1, value + 0.34));
+      setFlightProgress((value) => value + 1);
       setQuarter((value) => {
         if (value >= 4) {
           setYear((current) => current + 1);
