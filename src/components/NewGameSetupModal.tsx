@@ -222,9 +222,9 @@ export const NewGameSetupModal: React.FC<NewGameSetupModalProps> = ({
   };
 
   const handleNextStep = () => {
-    playSound.confirm();
     if (wizardStep < 4) {
-      setWizardStep((prev) => (prev + 1) as any);
+      setWizardStep((prev) => (prev + 1) as 1 | 2 | 3 | 4);
+      playSound.confirm();
     }
   };
 
@@ -628,7 +628,7 @@ export const NewGameSetupModal: React.FC<NewGameSetupModalProps> = ({
       />
 
       {/* 2. MAIN WIZARD CONTENT AREA (flex-1, responsive vertical scroll, perfectly centered) */}
-      <main className="relative z-10 flex-1 min-h-0 flex flex-col overflow-y-auto px-3 sm:px-6 lg:px-12 py-3 custom-scrollbar">
+      <main className="relative z-10 flex-1 min-h-0 flex flex-col overflow-y-auto px-3 sm:px-6 lg:px-12 pt-3 pb-24 custom-scrollbar">
         {/* ========================================================================= */}
         {/* STEP 1: CHOOSE STARTING ERA & GAME MODE                                    */}
         {/* ========================================================================= */}
@@ -1428,7 +1428,7 @@ export const NewGameSetupModal: React.FC<NewGameSetupModalProps> = ({
       </main>
 
       {/* 3. BOTTOM WIZARD NAVIGATION BAR (Always Visible, 100% fits in viewport) */}
-      <footer className="relative z-10 w-full px-6 py-3.5 bg-slate-900/95 border-t border-slate-800 backdrop-blur-md flex items-center justify-between shrink-0 shadow-2xl">
+      <footer className="fixed bottom-0 left-0 right-0 z-50 w-full px-3 sm:px-6 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] bg-slate-950 border-t border-slate-700 flex items-center justify-between gap-2 shadow-2xl">
         {/* Left: Previous / Back button */}
         <div>
           <button
@@ -1459,18 +1459,20 @@ export const NewGameSetupModal: React.FC<NewGameSetupModalProps> = ({
         <div>
           {wizardStep < 4 ? (
             <button
+              type="button"
               onClick={handleNextStep}
               data-testid={`wizard-next-step-${wizardStep}`}
-              className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white rounded-2xl text-xs font-black font-mono transition cursor-pointer shadow-lg shadow-sky-950/50 hover:shadow-sky-500/25 active:scale-95"
+              className="flex items-center gap-2 px-5 py-3 min-h-12 touch-manipulation bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white rounded-2xl text-xs font-black font-mono transition cursor-pointer shadow-lg shadow-sky-950/50 hover:shadow-sky-500/25 active:scale-95"
             >
               <span>{lang === 'th' ? `ถัดไป: ${stepLabels[wizardStep].title}` : `Next: ${stepLabels[wizardStep].title}`}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           ) : (
             <button
+              type="button"
               onClick={handleStart}
               data-testid="setup-start-game-btn"
-              className="flex items-center gap-3 px-8 py-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 hover:from-emerald-500 hover:via-teal-500 hover:to-sky-500 text-white rounded-2xl text-sm font-black font-mono transition cursor-pointer shadow-2xl shadow-emerald-950/80 hover:shadow-emerald-500/40 hover:scale-[1.02] active:scale-95"
+              className="flex items-center gap-3 px-6 py-3 min-h-12 touch-manipulation bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 hover:from-emerald-500 hover:via-teal-500 hover:to-sky-500 text-white rounded-2xl text-sm font-black font-mono transition cursor-pointer shadow-2xl shadow-emerald-950/80 hover:shadow-emerald-500/40 hover:scale-[1.02] active:scale-95"
             >
               <Plane className="w-5 h-5 text-emerald-200" />
               <span>{lang === 'th' ? 'เริ่มต้นการบินพาณิชย์' : 'COMMENCE AIRLINE OPERATION'}</span>
