@@ -44,8 +44,9 @@ export function RoutePrototype() {
       return;
     }
     if (city.id === origin) {
+      setOrigin(null);
       setDestination(null);
-      setNotice('已重新選擇出發城市，請選擇目的地。');
+      setNotice('已取消出發城市，請重新選擇起點。');
       return;
     }
     setDestination(city.id);
@@ -58,6 +59,7 @@ export function RoutePrototype() {
     setConfirming(false);
     setNotice(`新航線開通：${CITY_BY_ID[origin].name}－${CITY_BY_ID[destination].name}`);
     setFlightProgress((value) => value + 1);
+    setOrigin(null);
     setDestination(null);
   };
 
