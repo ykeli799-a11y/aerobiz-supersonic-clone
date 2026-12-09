@@ -67,12 +67,12 @@ export function RoutePrototype() {
     setNotice('航班執行中……');
     window.setTimeout(() => {
       setFlightProgress((value) => value + 1);
-      setQuarter((value) => {
-        if (value >= 4) {
+      setMonth((value) => {
+        if (value >= 10) {
           setYear((current) => current + 1);
           return 1;
         }
-        return value + 1;
+        return value + 3;
       });
       setNotice('本回合結束。可以繼續規劃航線或進入下一回。');
       setRunningTurn(false);
@@ -158,8 +158,8 @@ export function RoutePrototype() {
             const b = CITY_BY_ID[route.to];
             return <g key={route.id}>
               <path d={`M${a.x} ${a.y} Q${(a.x+b.x)/2} ${Math.min(a.y,b.y)-45} ${b.x} ${b.y}`} stroke="#f2d55c" strokeWidth="3" fill="none" strokeDasharray="7 5" />
-              <circle r="9" fill="#fff4b0" stroke="#8e311f" strokeWidth="2">
-                <animateMotion dur="7s" repeatCount="indefinite" path={`M${a.x} ${a.y} Q${(a.x+b.x)/2} ${Math.min(a.y,b.y)-45} ${b.x} ${b.y}`} />
+              <circle key={`${route.id}-${flightProgress}`} r="9" fill="#fff4b0" stroke="#8e311f" strokeWidth="2">
+                <animateMotion dur="3.2s" repeatCount="1" fill="freeze" path={`M${a.x} ${a.y} Q${(a.x+b.x)/2} ${Math.min(a.y,b.y)-45} ${b.x} ${b.y}`} />
               </circle>
               <text fontSize="15" fill="#fff5c9" fontWeight="bold">
                 <textPath href={`#route-label-${route.id}`} />
